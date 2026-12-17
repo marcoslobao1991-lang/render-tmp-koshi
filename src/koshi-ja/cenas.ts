@@ -1,0 +1,71 @@
+// REGISTRO DE CENAS da VSL "21日 腰ラク順番ケア" (coluna, JA). c(nome, frase que abre, componente): a cena vai da sua frase até a da próxima.
+// Frase = texto EXATO da narração (words.ts). AVATAR = janelas em que a guia aparece falando (lipsync), [nome, frase inicial, frase final].
+import React from "react";
+import { t } from "./kit";
+import * as K from "./graficos";
+import * as G from "./guia";
+export type Cena = { nome: string; de: number; Comp: React.FC<{ de: number }> };
+let ant = 0;
+const c = (nome: string, frase: string | number, Comp: React.FC<{ de: number }>): Cena => { const de = typeof frase === "number" ? frase : t(frase, ant); ant = de; return { nome, de, Comp }; };
+export const CENAS: Cena[] = [
+  c("mri", 0, K.BrMri),
+  c("estudo", "2015年、アメリカの", K.Estudo),
+  c("oitenta", "結果は意外なものでした", K.Oitenta),
+  c("normal", "つまり、画像に写る", K.Normal),
+  c("porQue", "では、なぜあなたの腰だけ", K.PorQue),
+  c("ordem", "この動画では、その理由", K.Ordem),
+  c("futon", "朝、布団から起き上がる", K.BrFuton),
+  c("meia", "靴下をはくのが", K.BrMeia),
+  c("carro", "車の乗り降りで", K.BrCarro),
+  c("shippu", "湿布を貼って", K.BrShippu),
+  c("remedio", "痛み止めを飲んで", K.BrRemedio),
+  c("seitai", "整骨院や整体", K.BrSeitai),
+  c("tentou", "その日は少しラクになる", K.Tentou),
+  c("naoCulpa", "もし今、そんな毎日", K.NaoCulpa),
+  c("guia", "私はお医者さんではありません", K.Guia),
+  c("teste", "まず、今の腰の状態", G.Teste),
+  c("casa", "腰の痛みを、ひとつの家に", K.CasaCena),
+  c("agua", "多くの方がやってきたこと", K.Agua),
+  c("alonga", "いきなり強いストレッチ", K.BrAlonga),
+  c("aguaFim", "かえって痛みが強く", K.AguaFim),
+  c("inverso", "どれも、間違いではありません", K.Inverso),
+  c("tres", "正しい順番は、3つです", K.Tres),
+  c("reacao", "この順番を守ると", G.Reacao),
+  c("portao", "では、痛みの信号は", K.PortaoCena),
+  c("tsubo", "日本では昔から", G.Tsubo),
+  c("bmj", "2006年には", K.Bmj),
+  c("mao", "手の甲を見てください", K.MaoCena),
+  c("tsuboBr", "反対の手の親指で", G.ExYotai),
+  c("ciclo", "息を吐きながら5秒押して", K.Ciclo5),
+  c("tornozelo", "次は、くるぶしです", G.TornozeloCena),
+  c("reteste", "最後に、さっきのチェック", G.Reteste),
+  c("solta", "痛みの信号が落ち着いてきたら", G.Solta),
+  c("joelhoBr", "仰向けに寝て", G.ExHiza),
+  c("ponte", "足を床に戻して", G.Ponte),
+  c("quando", "どちらも、よく知られた動き", K.Quando),
+  c("sustenta", "そして最後が", G.Sustenta),
+  c("clinica", "そんな大事な順番を", K.Clinica),
+  c("semana", "腰は、週に一度", K.Semana),
+  c("produto", "それを、迷わず続けられる", G.Produto),
+  c("semanas", "1週目は", G.Semanas),
+  c("metaBr", "21日のゴールは", K.BrManha),
+  c("meta", "靴下をこわがらずに", G.Meta2),
+  c("bonus", "さらに、3つの特典", G.Bonus),
+  c("custo", "整体や接骨院に通うと", K.BrClinica),
+  c("custoGrade", "通うのが続くほど", K.CustoGrade),
+  c("preco", "「21日 腰ラク順番ケア」は、9,800円", K.Preco),
+  c("garantia", "さらに、30日間の全額返金保証", K.Garantia),
+  c("alerta", "ただし、次のような方には", K.Alerta),
+  c("paraQuem", "それ以外で", K.ParaQuem),
+  c("cta", "下のボタンから", K.Cta),
+  c("fim", "その最初の1分は", K.Fim),
+];
+export const AVATAR: [string, string, string][] = [
+  ["abre", "その腰のMRI", "MRI"],
+  ["erro", "やってきたことが間違っていた", "足りなかったのは、「順番」です"],
+  ["ola", "はじめまして", "のガイドです"],
+  ["confie", "ですから、「信じてください」", "ご自分の体で確かめてください"],
+  ["vamos", "では、実際にやってみましょう", "一緒に体験してください"],
+  ["devolve", "理由は聞きません", "代金を全額お返しします"],
+  ["imagine", "今日から21日後", "想像してみてください"],
+];
